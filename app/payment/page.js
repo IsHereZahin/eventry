@@ -1,6 +1,6 @@
-import PaymentForm from "@/components/payments/PaymentForm"
+import PaymentForm from "@/components/payments/PaymentForm";
 
-const PaymentPage = () => {
+export default function PaymentPage() {
   return (
     <section className="container">
       <div className="bg-[#242526] p-6 rounded-lg max-w-xl mx-auto my-12">
@@ -8,7 +8,5 @@ const PaymentPage = () => {
         <PaymentForm />
       </div>
     </section>
-  )
+  );
 }
-
-export default PaymentPage
