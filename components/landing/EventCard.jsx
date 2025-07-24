@@ -2,8 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import ActionButtons from '../ActionButtons';
 
-export default function EventCard({ event }) {
-  console.log(event.imageUrl);
+const EventCard = ({event}) => {
   return (
     <div className="overflow-hidden rounded-md bg-[#242526]">
       <Image
@@ -30,4 +29,6 @@ export default function EventCard({ event }) {
       </div>
     </div>
   );
-}
+};
+
+export default EventCard;

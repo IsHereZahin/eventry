@@ -1,11 +1,12 @@
 import HeroSection from "@/components/details/HeroSection"
 import EventDetails from "@/components/details/EventDetails"
 import EventVenue from "@/components/details/EventVenue"
+
 import { getEventById } from "@/db/queries";
 
-export default async function EventDetailsPage({ params }) {
-  const { id } = params;
+const EventDetailsPage = async ({params: {id}}) => {
   const eventInfo = await getEventById(id);
+
   console.log(eventInfo);
   return (
     <>
@@ -19,3 +20,5 @@ export default async function EventDetailsPage({ params }) {
     </>
   )
 }
+
+export default EventDetailsPage

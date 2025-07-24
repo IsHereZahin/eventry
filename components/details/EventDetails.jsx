@@ -1,4 +1,4 @@
-export default function EventDetails({ details, swags }) {
+const EventDetails = ({ details, swags }) => {
     return (
         <div className="col-span-3">
             <div className="w-full h-full bg-[#242526] p-6 rounded-lg">
@@ -17,4 +17,6 @@ export default function EventDetails({ details, swags }) {
             </div>
         </div>
     );
-}
+};
+
+export default EventDetails;
