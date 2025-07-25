@@ -1,14 +1,16 @@
 import { eventModel } from "@/models/event-models";
 import { userModel } from "@/models/user-model";
-import mongoose from "mongoose";
 import { replaceMongoIdInArray, replaceMongoIdInObject } from "@/utils/data-util";
+import mongoose from "mongoose";
 
+// get all events
 async function getAllEvents() {
     const allEvents = await eventModel.find().lean();
     const cleanEvents = JSON.parse(JSON.stringify(allEvents));
     return replaceMongoIdInArray(cleanEvents);
 }
 
+// get event by id
 async function getEventById(eventId) {
     try {
         if (!mongoose.Types.ObjectId.isValid(eventId)) {
@@ -27,6 +29,7 @@ async function getEventById(eventId) {
     }
 }
 
+// register user handling
 async function createUser(user) {
     try {
         // Basic validation
@@ -47,6 +50,7 @@ async function createUser(user) {
     }
 }
 
+// login handling
 async function findUserByCredentials(credentials) {
     try {
         if (!credentials.email || !credentials.password) {
@@ -64,7 +68,7 @@ async function findUserByCredentials(credentials) {
     }
 }
 
-// Improved interested toggler with better error handling and validation
+// interested toggler
 async function toggleInterested(eventId, authId) {
     try {
         // Validate inputs
@@ -102,10 +106,28 @@ async function toggleInterested(eventId, authId) {
     }
 }
 
-export { 
-    createUser, 
-    findUserByCredentials, 
-    getAllEvents, 
-    getEventById, 
-    toggleInterested 
+// Going event toggler
+async function onGoing(eventId, authId) {
+    const event = await eventModel.findById(eventId);
+
+    const alreadyGoing = event.going_ids.some(
+        (id) => id.toString() === authId.toString()
+    );
+
+    if (!alreadyGoing) {
+        event.going_ids.push(new mongoose.Types.ObjectId(authId));
+        await event.save();
+    } else {
+        console.log("Already going");
+        redirect(`/details/${eventId}`);
+    }
+}
+
+export {
+    createUser,
+    findUserByCredentials,
+    getAllEvents,
+    getEventById,
+    toggleInterested,
+    onGoing
 };

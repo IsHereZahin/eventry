@@ -2,15 +2,16 @@
 
 import { addInterestedEvent } from "@/app/actions";
 import { useAuth } from "@/app/hooks/useAuth";
-import Link from "next/link";
-import { startTransition, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
+import { useState, useTransition } from "react";
 
-export default function ActionButtons({ eventId, interestedUserIds, fromDetails }) {
+export default function ActionButtons({ eventId, interestedUserIds, goingUserIds, fromDetails }) {
   const { auth } = useAuth();
   const isInterested = interestedUserIds?.includes(auth?.id);
   const [interested, setInterested] = useState(isInterested);
-  const [isPending, startTransition] = useTransition(); // Fixed: useTransition returns [isPending, startTransition]
+  const isGoing = goingUserIds?.includes(auth?.id);
+  const [going, setGoing] = useState(isGoing);
+  const [isPending, startTransition] = useTransition();
   const router = useRouter();
 
   async function toggleInterest() {
@@ -30,7 +31,7 @@ export default function ActionButtons({ eventId, interestedUserIds, fromDetails 
 
   const markGoing = () => {
     if (auth) {
-      router.push(`/events/${eventId}`);
+      router.push(`/payment/${eventId}`);
     } else {
       router.push("/login");
     }
@@ -51,7 +52,12 @@ export default function ActionButtons({ eventId, interestedUserIds, fromDetails 
       </button>
       <button
         onClick={markGoing}
-        className="text-center w-full bg-[#464849] py-2 px-2 rounded-md border border-[#5F5F5F]/50 shadow-sm cursor-pointer hover:bg-[#3C3D3D] transition-colors active:translate-y-1"
+        disabled={auth && going}
+        className={`w-full ${
+          going 
+            ? "bg-teal-400 hover:bg-teal-500 text-white" 
+            : "bg-[#464849] hover:bg-[#3C3D3D]"
+        } py-2 px-2 rounded-md border border-[#5F5F5F]/50 shadow-sm cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed transition-colors`}
       >
         Going
       </button>
