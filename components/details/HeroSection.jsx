@@ -1,7 +1,11 @@
 import Image from 'next/image';
 import ActionButtons from '../ActionButtons';
+import blurGenerator from '@/utils/blurGenerator';
+import getBlurGenerator from '@/utils/blurGenerator';
 
-export default function HeroSection({ eventInfo }) {
+export default async function HeroSection({ eventInfo }) {
+  const {base64} = await getBlurGenerator(eventInfo?.imageUrl);
+
   return (
     <section className="container">
       <div className="bg-gradient-to-b from-slate-200/20 to-slate-800/30">
@@ -10,7 +14,10 @@ export default function HeroSection({ eventInfo }) {
           alt="Event 1"
           className="h-[450px] mx-auto"
           width={900}
-          height={900} />
+          height={900} 
+          plaiceholder='blur'
+          blurDataURL={base64}
+        />
       </div>
 
       <div className="flex items-end">
