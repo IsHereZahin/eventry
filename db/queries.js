@@ -4,8 +4,22 @@ import { replaceMongoIdInArray, replaceMongoIdInObject } from "@/utils/data-util
 import mongoose from "mongoose";
 
 // get all events
-async function getAllEvents() {
-    const allEvents = await eventModel.find().lean();
+async function getAllEvents(search) {
+    let allEvents = [];
+
+    if (search) {
+        const searchRegex = new RegExp(search, "i");
+        allEvents = await eventModel.find({
+            $or: [
+                { name: searchRegex },
+                { details: searchRegex },
+                { location: searchRegex }
+            ]
+        }).lean();
+    } else {
+        allEvents = await eventModel.find().lean();
+    }
+
     const cleanEvents = JSON.parse(JSON.stringify(allEvents));
     return replaceMongoIdInArray(cleanEvents);
 }
