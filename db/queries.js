@@ -43,7 +43,7 @@ async function createUser(user) {
             throw new Error("User already exists");
         }
         
-        return await userModel.create(user);
+        await userModel.create(user);
     } catch (error) {
         console.error("Failed to create user:", error);
         throw error;
@@ -56,14 +56,21 @@ async function findUserByCredentials(credentials) {
         if (!credentials.email || !credentials.password) {
             throw new Error("Email and password are required");
         }
-        
+
+        // Check if user exists
+        const existingUser = await userModel.findOne({ email: credentials.email });
+        if (!existingUser) {
+            throw new Error("User not found.");
+        }
+
         const user = await userModel.findOne(credentials).lean();
         if (user) {
             return replaceMongoIdInObject(user);
         }
+
         return null;
     } catch (error) {
-        console.error("Failed to find user:", error);
+        console.error("Failed to find user:", error.message);
         throw error;
     }
 }

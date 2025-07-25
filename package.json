@@ -14,7 +14,8 @@
     "mongoose": "^8.16.4",
     "next": "14.2.30",
     "react": "^18",
-    "react-dom": "^18"
+    "react-dom": "^18",
+    "resend": "^4.7.0"
   },
   "devDependencies": {
     "eslint": "^8",

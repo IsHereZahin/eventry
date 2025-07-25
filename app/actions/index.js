@@ -1,23 +1,30 @@
 "use server";
 
+import EmailTemplate from "@/components/payments/EmailTemplate";
 import {
   createUser,
   findUserByCredentials,
+  getEventById,
   onGoing,
   toggleInterested,
 } from "@/db/queries";
+import { get } from "mongoose";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { Resend } from "resend";
 
 // Register user
 async function registerUser(formData) {
+  "use server";
   try {
     const user = Object.fromEntries(formData);
-    const created = await createUser(user);
+    console.log("🚀 User object before saving:", user);
+
+    await createUser(user);
     redirect("/login");
   } catch (error) {
-    console.error("Registration failed:", error);
-    throw new Error("Failed to register user");
+    console.error("🔥 Registration failed:", error);
+    throw error;
   }
 }
 
@@ -70,6 +77,7 @@ async function addGoingEvent(eventId, user) {
 
   try {
     await onGoing(eventId, user?.id);
+    await sendEmail(eventId, user);
   } catch (error) {
     console.error("Failed to update going status:", error);
   }
@@ -77,6 +85,29 @@ async function addGoingEvent(eventId, user) {
   revalidatePath("/");
   revalidatePath(`/details/${eventId}`);
   redirect(`/details/${eventId}`);
+}
+
+// send email bu Resend
+async function sendEmail(eventId, user) {
+  console.log("Sending email...");
+  try {
+    if (!eventId || !user) {
+      throw new Error("Event ID and User ID are required");
+    }
+
+    const event = await getEventById(eventId);
+    const resend = new Resend(process.env.RESEND_API_KEY);
+    const message = `Dear you have been successfully registered for the event, ${event?.name}. Please carry this email and your official ID to the venue. We are excited to have you here.`;
+
+    const sent = await resend.emails.send({
+      from: "abcd@example.com", // on https://resend.com/domains please add your domain
+      to: user.email,
+      subject: `You have been successfully registered for ${event?.name}`,
+      react: EmailTemplate({ message }),
+    });
+  } catch (error) {
+    console.error("Failed to send email:", error);
+  }
 }
 
 export { addGoingEvent, addInterestedEvent, performLogin, registerUser };
