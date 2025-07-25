@@ -1,8 +1,8 @@
-
 import Image from "next/image";
 import Link from "next/link";
 import SignInOut from "./auth/SignInOut";
-const Navbar = () => {
+
+export default function Navbar() {
   return (
     <nav>
       <div className="container flex justify-between items-center py-4">
@@ -24,6 +24,4 @@ const Navbar = () => {
       </div>
     </nav>
   );
-};
-
-export default Navbar;
+}

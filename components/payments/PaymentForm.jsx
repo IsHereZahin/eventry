@@ -1,4 +1,4 @@
-const PaymentForm = () => {
+export default function PaymentForm(){
     return (
       <form>
         <div className="my-4 space-y-2">
@@ -64,6 +64,4 @@ const PaymentForm = () => {
         </button>
       </form>
     );
-  };
-
-  export default PaymentForm;
+}

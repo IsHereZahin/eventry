@@ -1,4 +1,4 @@
-const EventVenue = ({location}) => {
+export default function EventVenue({location}) {
     return (
       <div className="overflow-hidden rounded-lg col-span-2 bg-[#242526]">
         <div className="w-full">
@@ -19,6 +19,4 @@ const EventVenue = ({location}) => {
         </div>
       </div>
     );
-  };
-
-  export default EventVenue;
+}

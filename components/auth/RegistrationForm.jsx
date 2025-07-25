@@ -1,6 +1,6 @@
 import { registerUser } from "@/app/actions";
 
-const RegistrationForm = () => {
+export default function RegistrationForm(){
     return (
         <form className="login-form" action={registerUser}>
             <div>
@@ -36,6 +36,4 @@ const RegistrationForm = () => {
             </button>
         </form>
     );
-};
-
-export default RegistrationForm;
+}

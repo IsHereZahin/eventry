@@ -6,7 +6,7 @@ import { performLogin } from '@/app/actions';
 import { useAuth } from '@/app/hooks/useAuth';
 import { useRouter } from 'next/navigation';
 
-const LoginForm = () => {
+export default function LoginForm(){
     const [error, setError] = useState("");
 
     const { setAuth } = useAuth();
@@ -54,6 +54,4 @@ const LoginForm = () => {
             </form>
         </>
     );
-};
-
-export default LoginForm;
+}

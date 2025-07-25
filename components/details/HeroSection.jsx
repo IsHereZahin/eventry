@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import ActionButtons from '../ActionButtons';
 
-const HeroSection = ({eventInfo}) => {
+export default function HeroSection({ eventInfo }) {
   return (
     <section className="container">
       <div className="bg-gradient-to-b from-slate-200/20 to-slate-800/30">
@@ -12,7 +12,6 @@ const HeroSection = ({eventInfo}) => {
           width={900}
           height={900} />
       </div>
-
 
       <div className="flex items-end">
         <div className="flex-auto py-4">
@@ -25,10 +24,8 @@ const HeroSection = ({eventInfo}) => {
           </div>
         </div>
 
-        <ActionButtons fromDetails={true}/>
+        <ActionButtons fromDetails={true} eventId={eventInfo?.id} interestedUserIds={eventInfo?.interested_ids} />
       </div>
     </section>
   )
 }
-
-export default HeroSection

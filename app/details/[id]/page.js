@@ -4,10 +4,11 @@ import EventVenue from "@/components/details/EventVenue"
 
 import { getEventById } from "@/db/queries";
 
-const EventDetailsPage = async ({params: {id}}) => {
-  const eventInfo = await getEventById(id);
+import React from 'react'
 
-  console.log(eventInfo);
+export default async function EventDetailsPage({params: { id }}) {
+  const eventInfo = await getEventById(id);
+  // console.log(eventInfo);
   return (
     <>
       <HeroSection eventInfo={eventInfo} />
@@ -20,5 +21,3 @@ const EventDetailsPage = async ({params: {id}}) => {
     </>
   )
 }
-
-export default EventDetailsPage
