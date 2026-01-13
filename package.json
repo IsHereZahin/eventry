@@ -13,7 +13,7 @@
     "@tailwindcss/typography": "^0.5.16",
     "mongodb": "^6.18.0",
     "mongoose": "^8.16.4",
-    "next": "14.2.30",
+    "next": "14.2.33",
     "plaiceholder": "^3.0.0",
     "react": "^18",
     "react-dom": "^18",
